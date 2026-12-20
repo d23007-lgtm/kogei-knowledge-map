@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#192d2b">
+<title>工芸の知識をたどる｜地図操作プロトタイプ</title>
+<meta name="description" content="工芸の工夫とつながりを興味からたどる、卒業研究の操作検証用プロトタイプ。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead"><div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>工芸の知識をたどる</span></div><span class="edition">探索の試作</span><button id="help" class="head-action" type="button"><span aria-hidden="true">?</span> <span>使い方</span></button></header>
+<main id="app" class="app">
+ <section id="map" class="map" aria-label="工芸の知識の地図">
+  <div class="map-wash" aria-hidden="true"></div>
+  <div class="map-top"><div class="interest glass"><label for="interest">興味から探す</label><div class="select-wrap"><select id="interest"><option value="all">すべての知識</option><option value="I001">素材の表情</option><option value="I002">素材の組み合わせ</option></select></div></div><div class="map-count" id="count">工夫 3件 ・ つながり 2件</div></div>
+  <div id="viewport" class="viewport" tabindex="0" aria-label="地図。ドラッグまたは矢印キーで移動。プラスとマイナスで拡大・縮小。">
+   <canvas id="edges" aria-hidden="true"></canvas><div id="nodes" class="nodes"></div>
+   <div class="intro-hint" id="intro-hint">気になる工夫や、線上の接続点を選んでみよう。</div>
+  </div>
+  <div class="map-bottom"><div class="legend glass"><span><i class="legend-square"></i>工夫</span><span><i class="legend-link"><span class="chain"></span></i>つながり</span></div><div class="zoom glass" aria-label="地図の操作"><button id="minus" type="button" aria-label="縮小">−</button><span id="scale" aria-live="polite">100%</span><button id="plus" type="button" aria-label="拡大">＋</button><button id="reset" class="reset" type="button" aria-label="全体図に戻す">全体図</button></div></div>
+ </section>
+ <aside id="panel" class="panel" aria-label="知識の詳細" hidden><div id="panel-top" class="panel-top"><span id="panel-type" class="panel-type"></span><button class="close" id="close" type="button" aria-label="詳細を閉じる">×</button></div><div id="detail" class="detail" tabindex="-1"></div></aside>
+</main>
+<dialog id="help-dialog"><div class="dialog-inner"><h2>地図の使い方</h2><dl><dt><i class="demo-square"></i> 工夫</dt><dd>四角い素材の図を選ぶと、その工夫を知ることができます。</dd><dt><i class="demo-circle"><span class="chain"></span></i> つながり</dt><dd>線の上の丸い記号を選ぶと、二つの工夫がつながる理由を見られます。</dd><dt>地図を探索する</dt><dd>ドラッグで移動し、スクロール・ピンチ・＋／−で拡大縮小。「全体図」で最初の位置に戻れます。</dd></dl><p class="note">素材の図は模式図です。配置の距離は、知識の類似度を示すものではありません。</p><button class="solid" id="help-close" type="button">閉じる</button></div></dialog>
+<script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
