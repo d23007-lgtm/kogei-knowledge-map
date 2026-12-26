@@ -1,0 +1,14 @@
+/* The focus field is one static gradient, translated by the map camera. No blur filter, particle effects or added image loads. */
+.map-wash{background:radial-gradient(ellipse at 50% 45%,#233a32 0%,#192e28 58%,#142721 100%)}
+.focus-field{position:absolute;pointer-events:none;left:0;top:0;width:min(950px,130vw);height:min(720px,105vh);background:radial-gradient(ellipse at center,rgba(111,151,115,.30) 0%,rgba(90,132,105,.19) 26%,rgba(54,92,70,.10) 52%,transparent 73%);opacity:0;transform:translate3d(50vw,50vh,0) translate(-50%,-50%);will-change:transform,opacity;transition:opacity .22s linear}
+.knowledge,.edge-btn,.map-group-label{left:0;top:0}
+.map-group-label{will-change:transform}
+.knowledge.dim,.edge-btn.dim{opacity:.66}
+.knowledge.dim:hover,.knowledge.dim:focus-visible,.edge-btn.dim:hover,.edge-btn.dim:focus-visible{opacity:1}
+.knowledge.dim .sample{box-shadow:none}
+.knowledge.compact .sample{box-shadow:0 0 8px #b3cbad24}
+.knowledge.active .sample{outline:3px solid #edc784;outline-offset:5px;box-shadow:0 0 18px #edc78433}
+.knowledge.related .sample{outline:2px solid #b9d7cb;outline-offset:4px;box-shadow:none}
+.app[data-level="overview"] .sample{transition:box-shadow .18s,border .18s}
+@media(max-width:649px){.focus-field{width:130vw;height:85vh}.knowledge.dim,.edge-btn.dim{opacity:.70}}
+@media(prefers-reduced-motion:reduce){.focus-field{transition:none}}

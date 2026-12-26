@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#192d2b">
+<title>工芸の知識をたどる｜探索UI Mid 2</title>
+<meta name="description" content="工芸の知識同士のつながりをたどり、異なる工夫を比較する卒業研究の検証版。">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="zoom.css"><link rel="stylesheet" href="expanded.css"><link rel="stylesheet" href="experience.css"><link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="entry.css"><link rel="stylesheet" href="entry-compact.css">
+<link rel="stylesheet" href="detail-level.css"><link rel="stylesheet" href="mid.css">
+<script src="research-stage-data.js" defer></script><script src="photo-data.js" defer></script><script src="mid-photo-data.js" defer></script><script src="research-stage-layout.js" defer></script><script src="mid.js" defer></script>
+</head>
+<body>
+<header class="masthead"><div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>工芸の知識をたどる</span></div><span class="edition">探索UI Mid 2</span><a class="old-version" href="../">従来版</a><button id="help" class="head-action" type="button"><span aria-hidden="true">?</span> <span>使い方</span></button></header>
+<main id="app" class="app">
+ <section id="map" class="map" aria-label="工芸の知識の地図">
+  <div class="map-wash" aria-hidden="true"></div><div class="focus-field" id="focus-field" aria-hidden="true"></div>
+  <div class="map-top">
+   <section class="entry-panel" aria-label="興味から探す" id="entry-panel">
+    <div class="entry-heading"><h2>興味から探す</h2><button id="clear-entry" type="button" hidden>すべて表示</button></div>
+    <div class="entry-buttons" id="entry-buttons" role="group" aria-label="興味の入口">
+     <button type="button" data-entry="appearance" aria-pressed="false"><span class="entry-icon look" aria-hidden="true"></span><span>見た目<small>色・光・質感</small></span></button>
+     <button type="button" data-entry="making" aria-pressed="false"><span class="entry-icon method" aria-hidden="true"></span><span>つくり方<small>手順・技法</small></span></button>
+     <button type="button" data-entry="material" aria-pressed="false"><span class="entry-icon material" aria-hidden="true"></span><span>素材<small>土・竹・木・布など</small></span></button>
+     <button type="button" data-entry="background" aria-pressed="false"><span class="entry-icon context" aria-hidden="true"></span><span>背景<small>作品・出典</small></span></button>
+    </div>
+    <section id="discover" class="discover" aria-label="写真から出会う"><div class="discover-caption">写真から出会う <span>関連作例</span></div><div id="discover-list" class="discover-list"></div></section><div id="entry-topics" class="entry-topics" role="group" aria-label="興味を絞り込む" hidden></div><div id="entry-guide" class="entry-guide"><span id="entry-status" aria-live="polite"></span><div id="entry-examples" class="entry-examples" hidden></div></div>
+   </section>
+   <div class="map-control"><label class="density-toggle"><input type="checkbox" id="density"> 密度検証</label><div class="map-count" id="count"></div></div>
+  </div>
+  <div id="viewport" class="viewport" tabindex="0" aria-label="地図。ドラッグ・矢印キーで移動、プラス・マイナスで拡大縮小。">
+   <canvas id="edges" aria-hidden="true"></canvas><div id="nodes" class="nodes"></div><div id="map-groups" aria-hidden="true"></div>
+  </div>
+  <div class="level-label" id="level-label" aria-live="polite"></div><div class="map-bottom"><div class="legend glass"><span><i class="legend-square"></i><span id="legend-knowledge">工夫</span></span><span><i class="legend-link"><span class="chain"></span></i><span id="legend-relation">つながり</span></span></div><div class="zoom glass" aria-label="地図の操作"><button id="minus" type="button" aria-label="縮小">−</button><span id="scale" aria-live="polite">100%</span><button id="plus" type="button" aria-label="拡大">＋</button><button id="reset" class="reset" type="button" aria-label="全体図に戻る">全体図</button></div></div>
+ </section>
+ <aside id="panel" class="panel" aria-label="知識の詳細" hidden><button id="sheet-handle" type="button" class="sheet-handle" aria-label="詳細の表示範囲を切り替える"><span></span></button><div class="panel-top"><span id="panel-type" class="panel-type"></span><strong id="peek-title" class="peek-title"></strong><button id="collapse-detail" type="button" class="collapse-detail" aria-label="詳細を最小表示にする">縮める</button><button class="expand-detail" id="expand-detail" type="button" aria-label="詳細を拡大">拡大</button><button class="close" id="close" type="button" aria-label="詳細を閉じる">×</button></div><div class="depth-bar" id="depth-bar" role="group" aria-label="情報の詳しさを切り替える"><button type="button" data-depth="overview" aria-pressed="true">概要</button><button type="button" data-depth="inquiry" aria-pressed="false" id="depth-inquiry">工夫</button><button type="button" data-depth="detail" aria-pressed="false">詳細</button></div><div id="detail" class="detail" data-depth="overview" tabindex="-1"></div></aside>
+</main>
+<dialog id="help-dialog"><div class="dialog-inner">
+<h2>知識をたどる</h2><p class="note">地図の工夫を直接選ぶか、興味の入口を選びます。入口を選ぶと関連する工夫が明るくなり、例からも詳しい情報へ進めます。入口は研究上の仮の分類で、工夫は複数の入口に属します。</p><dl><dt><i class="demo-square"></i> 工夫</dt><dd>四角を選ぶと、具体的な工芸の工夫を見ることができます。</dd><dt><i class="demo-circle"><span class="chain"></span></i> つながり</dt><dd>円を選ぶと、二つの工夫を比較できます。</dd></dl>
+<p class="note">地図をドラッグして移動、2本指のピンチまたは＋/−で拡大縮小。詳細の上端を上下にスワイプするか、「縮める」「拡大」で表示範囲を切り替えられます。詳細を縮めても選択は維持します。詳細から別の工夫をたどることもできます。詳細画面では「概要」で要点を、「工夫」または「比較」で方法や違いを、「詳細」で出典や根拠を確認できます。表示の深さを選んでも、地図の縮尺は変わりません。</p>
+<p class="note">縮尺によって表示が変化します。選択した工夫と直接つながる知識を強調します。ほかの工夫も選択できます。密度検証は表示確認のための仮点・仮線のみで、工芸の知識ではありません。点の距離や色は類似度を示しません。選択してたどった接続を一時的に強調します。新たな接続を作る機能ではありません。</p><p class="note mobile-entry-help">スマートフォンでは入口をコンパクトに表示します。選択中の入口を再度押すか「全体図」で選択を解除できます。「候補一覧」から該当する工夫をすべて表示できます。入口を選んだ後、さらに具体的な興味で絞れます。背景は作品解説・出典を中心とし、人物・思想・歴史は追加調査中です。</p><div id="mobile-research-tools"></div><p class="note">卒業研究のUI動作確認用サンプルです。公開資料に基づく28件は表示検証用の仮収録、接続は研究上の比較候補です。点線は追加検証が必要な接続を示します。図は仕組みの説明用で、実作品の再現ではありません。作品写真は所蔵館の利用条件を確認した関連作例です。比較は研究上の着眼点であり、歴史的な影響関係を示すものではありません。</p><button id="help-close" class="solid">閉じる</button></div></dialog>
+<dialog id="entry-options" aria-labelledby="entry-options-title"><div class="options-top"><h2 id="entry-options-title"></h2><button type="button" id="options-close" aria-label="候補を閉じる">×</button></div><div class="options-scroll"><p id="options-note"></p><div id="options-list"></div></div></dialog>
+<noscript>この地図にはJavaScriptが必要です。</noscript>
+</body></html>

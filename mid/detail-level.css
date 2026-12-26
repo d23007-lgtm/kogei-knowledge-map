@@ -1,0 +1,21 @@
+/* Reading controls belong to the detail panel, never to the map. */
+.depth-bar{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 23px;gap:0;border-bottom:1px solid var(--line);background:var(--paper)}
+.depth-bar button{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;color:#52675a;background:transparent;font-weight:550;font-size:14px;padding:8px 4px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.depth-bar button+button:before{content:"";height:17px;position:absolute;left:0;top:calc(50% - 9px);border-left:1px solid #d0d7cd}
+.depth-bar button[aria-pressed="true"]{color:#203b31;border-bottom-color:#456b56;font-weight:750;background:#dae6da}
+.depth-bar button:focus-visible{outline:2px solid #9b794b;outline-offset:-3px}
+.depth-bar button:hover:not([aria-pressed="true"]){background:#e8ece3}
+.detail[data-depth="overview"] .depth-inquiry{display:none!important}
+.detail[data-depth="overview"] .diagram-support{display:none}
+.detail[data-depth="overview"] .photo-gallery .photo-explanation{font-size:12px}
+.detail[data-depth="detail"] .source-box{background:#e9eee5;padding:0 12px;border-inline:1px solid var(--line)}
+.detail[data-depth="detail"] .source-box summary{color:#294f3c}
+.detail[data-depth="detail"] .source-note{font-size:13px}
+.detail .depth-inquiry h3:not(:first-child){margin-top:13px}
+.detail .compare-card p.depth-inquiry{line-height:1.72}
+@media(max-width:850px){
+ .depth-bar{padding:0 15px}
+ .depth-bar button{min-height:44px;font-size:14px}
+ .detail{padding-top:15px}
+}
+@media(prefers-reduced-motion:reduce){.depth-bar *{transition:none!important}}
