@@ -1,0 +1,12 @@
+
+/* Compact geometry follows the projected pitch, not the raw zoom knob. */
+.knowledge.compact{width:var(--compact-touch,38px);min-height:var(--compact-touch,38px);padding:0;justify-content:center;gap:0;}
+.knowledge.compact .sample{max-width:none;max-height:none;}
+.edge-btn.compact{width:var(--compact-touch,38px);height:var(--compact-touch,38px);}
+.knowledge.compact .node-copy{top:100%;white-space:nowrap;}
+.edge-btn.supplement .edge-dot{border:1px dashed #6f887b;}
+@media(max-width:649px){.map-group-label{display:none}.old-version{font-size:11px}.node-copy{max-width:110px}}
+
+.level-label{display:none}
+
+.app[data-edge-labels="short"] .edge-btn:not(:hover):not(:focus-visible):not(.active) .edge-label{display:none}
