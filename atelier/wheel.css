@@ -1,0 +1,14 @@
+.kiln{width:min(100%,42dvh);display:block;margin:8px auto;overflow:visible}
+#paddle{transform-origin:273px 162px;transform:rotate(13deg)}
+#drive g{transition:opacity .32s}
+#drive .electric,#drive.on .foot{opacity:0}
+#drive.on .electric{opacity:1}
+.pot .ctrl .woodtop{font-size:13px;color:#faf3db}
+.switch{border:1px solid #d9c7a3;display:grid;grid-template-columns:1fr 1fr;margin:6px 0 10px}
+.switch button{padding:10px 3px;color:#fff8dc}
+.switch button[aria-pressed=true]{background:#eed6a2;color:#1b352f;font-weight:600}
+#result{text-align:center;font-size:14px}
+.wide .kiln{width:min(100%,calc((100dvh - 297px)*1.15))}
+@media(max-width:750px){.kiln{width:min(100%,34dvh)}.wide .kiln{width:min(100%,calc((100dvh - 276px)*1.15))}.pot .ctrl .woodtop{font-size:12px}.pot #result{font-size:13px}}
+@media(max-height:510px){.pot.wide .spec{position:relative;height:auto;top:0}.pot .kiln,.pot.wide .kiln{width:min(100%,310px)}}
+@media(prefers-reduced-motion:reduce){#drive g{transition:none}}

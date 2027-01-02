@@ -1,0 +1,46 @@
+.land{pointer-events:none}
+.land button{pointer-events:auto}
+.threads{color:var(--c)}
+.terrain,.threads,.arm,.arm path{transition:opacity .35s,stroke-width .3s,stroke-dashoffset .48s ease-out}
+.terrain{opacity:.47}
+.threads{opacity:.78}
+.arm path{stroke-dasharray:1;stroke-linecap:round}
+.arm path:first-child{stroke-dasharray:none}
+.compact .terrain{opacity:1}
+.compact .threads{opacity:0}
+.compact .arm path:last-child{stroke-dashoffset:1}
+.compact .place span{font-size:var(--label);white-space:normal;text-wrap:balance}
+.compact .place b{font-size:var(--label);width:2.2em;height:2.2em}
+.land.lit .threads{opacity:1}
+.lit .terrain{opacity:.26}
+.lit .primary path:last-child{stroke-width:5}
+.lit .ask b{background:var(--c);color:white;box-shadow:0 0 0 5px #edf0df,0 0 0 6px var(--c)}
+.lit .tile:not(.active) svg{outline:1.8px solid var(--c);outline-offset:3px}
+.ask b{width:44px;height:44px}
+.ask span{max-width:270px;white-space:normal;text-wrap:balance;font-size:19px}
+.tile span{margin-top:6px}
+.tile.active span{background:#173e32;color:white}
+@media(max-width:560px){.tile span{font-size:20px}
+.ask b{width:54px;height:54px}
+.ask span{max-width:252px;font-size:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+#world:not(.compact) .tile,#world:not(.compact) .ask{animation:appear .4s ease-out}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+}
+.samples{display:flex;justify-content:center;gap:.33em;margin-bottom:.45em;font-size:var(--label)}
+.samples svg{width:clamp(40px,1.45em,69px);height:auto;box-shadow:0 0 0 3px #edf0df;transition:transform .32s}
+.place:hover .samples svg{transform:translateY(-5px)}
+.place span{width:fit-content;margin:auto;line-break:strict}
+.compact .place span{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.ask b{width:76px;height:76px;font:600 15px sans-serif;letter-spacing:.01em}
+.ask span{max-width:285px;font-size:18px}
+.mobile .ask b{width:84px;height:84px;font-size:17px}
+.mobile .ask span{font-size:21px;max-width:260px}
+.mobile:not(.compact) .terrain{transform:scale(.94,1.31);transform-origin:center}
+.mobile .tile span{font-size:20px}
+.land .tile.active svg{outline-offset:3px}
+.tile.active span{margin-top:10px}
+.mobile .tile em{font-size:15px}
+.land .place{width:450px}
+@media(max-width:380px){header{gap:3px}header strong{font-size:15px}header a{padding-inline:0}nav button{padding:8px 6px}}

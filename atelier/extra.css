@@ -1,0 +1,45 @@
+header nav{display:none}
+#items{display:flex;gap:1.8vw;height:100%}#items button{padding:0 8px;letter-spacing:.08em;position:relative}#items button.on{box-shadow:inset 0 -3px #96703a}#items b{font:italic 14px Georgia;color:#946b35;margin-right:8px}
+.B #sheet{top:3.6%;bottom:3.6%;padding:clamp(22px,2.4vw,50px);scrollbar-width:thin}
+.B h1{margin:12px 0 2px}.tabs{margin:18px 0 17px}#body{min-height:0}.related{padding:12px 0;gap:12px;margin:0}.related b{font-size:15px;font-weight:500}.mini{width:42px;height:42px;flex:none}.related small{font-size:11px}.bamboo{background:repeating-linear-gradient(99deg,#a5682d,#ebba74 4px,#23241f 5px,#23241f 8px)}#links>small{display:block;margin:16px 0 7px;color:#805628}#links em{font-size:20px}
+.paired #orbit{display:none}.paired #scene{width:min(66%,105svh);left:33%}.paired .top{z-index:3}.paired h2{margin:12px 0}.paired #sheet{display:flex;flex-direction:column;justify-content:safe center}.paired #work,.paired .tabs,.paired details{display:none}.pairRow{padding:12px 0;border-top:1px solid #c8c5b7}.pairRow b{display:block;font-size:16px}.pairRow small{letter-spacing:.02em}.next{background:#17382e;color:#fff;width:100%;padding:12px 8px;margin:12px 0}.back{padding:6px 0;text-decoration:underline;text-underline-offset:4px}.paired p{margin:5px 0 14px}.paired #links{margin-top:12px}#items button:focus-visible{outline-offset:-3px}
+@media(max-width:800px){#items{gap:0}#items button{font-size:13px;padding:0 8px}#items b{display:none}.B #sheet{inset:auto;padding:21px 6vw 32px}.paired #scene{width:min(100%,54svh);left:50%}.B #stage{height:48svh;clip-path:inset(0 0 4svh);min-height:0}.B #sheet{margin-top:-4svh}.B #scene{width:min(88%,38svh)}.B.paired #scene{width:min(98%,46svh)}.B .hint{bottom:10%}.B .top{top:8px}.paired .top{z-index:3}header strong{font-size:14px}.B h1{margin-top:8px}}
+@media(min-width:801px){.B.paired #scene{width:min(62%,100svh)}.B.paired #sheet{display:block;align-content:safe center}}
+@media(max-width:800px){.B.paired #sheet{display:block}.B.paired #scene{left:50%}.paired #links{padding-bottom:18px}}
+.entry{display:flex;gap:16px;align-items:center;pointer-events:auto}
+#pick{font-size:14px;font-weight:600;background:#f6e2b7;color:#13392e;letter-spacing:.04em;padding:0 15px;min-height:44px;box-shadow:0 2px 9px #10241d40;border-radius:4px}
+#pick:after{content:' ⇄';font-size:18px;vertical-align:middle}
+dialog{width:min(440px,92vw);background:#faf7ec;color:#17382e;border:0;padding:24px}
+dialog::backdrop{background:#071e1bb5}
+dialog .row button{font-size:26px;width:44px}
+dialog .related{padding:17px 0}
+@media(max-width:1050px){.entry{display:block}.entry .caps{margin-top:6px;font-size:10px}#pick{font-size:13px;padding:0 10px}}
+@media(max-width:800px){.entry .caps{position:absolute;top:calc(44svh - 37px);font-size:9px;left:0}.B .entry .caps{top:calc(44svh - 37px)}.C .entry .caps{top:calc(39svh - 37px)}.hint,.B .hint{font-size:11px;justify-content:flex-end;right:5%;width:auto}.top{align-items:flex-start}.B #scene{top:48%}}
+@media(max-width:370px){.hint span{display:none}#pick{padding:0 6px}.tools button{width:34px}}
+.menuGroup{height:100%;display:flex;align-items:center;gap:2vw}
+#openMap{font-size:14px;display:flex;align-items:center;gap:7px;padding:9px 14px;background:#193d34;color:#fff9e8;border-radius:3px;white-space:nowrap}
+#atlas{width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;color:#faf6e8;background:radial-gradient(ellipse at 50% 40%,#345747,#173c34 58%,#092820);overflow:auto}
+#atlas[open]{display:grid;grid-template-rows:auto 1fr auto}
+#atlas .bar{display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;border-bottom:1px solid #ffffff35}
+#atlas h2{font-size:clamp(19px,2vw,31px)}#atlas .dismiss{font-size:15px;padding:8px 12px;border:1px solid #ffffff60}
+#net{position:relative;width:min(94vw,1090px,133svh);height:100%;min-height:540px;margin:auto;isolation:isolate}
+#net>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1}
+#net path{stroke:#b7cbbc88;stroke-width:1.3;fill:none;vector-effect:non-scaling-stroke}
+#net path.lit{stroke:#ebca8b;stroke-width:2}
+#net button{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;flex-direction:column;white-space:nowrap;font-size:15px}
+#net .object{width:clamp(136px,19vh,222px);aspect-ratio:1;justify-content:center;background:linear-gradient(145deg,#3a5c4e,#193e34);box-shadow:0 16px 45px #071c174f;border:1px solid #b7cbbc80;border-radius:5px}
+.object canvas{position:static;width:86%;height:auto;pointer-events:none;filter:drop-shadow(0 7px 6px #061d17aa)}
+#net .object span{position:absolute;top:100%;margin-top:8px;text-shadow:0 1px 5px #0c2a20}
+#net small{color:#e6c892;font:12px Georgia;letter-spacing:.12em;position:absolute;top:6%;left:8%}
+#net .link b{display:grid;place-items:center;background:#f4ecd8;color:#193c33;border-radius:50%;width:46px;height:46px;font:26px Georgia;box-shadow:0 0 0 6px #f6eddb18;transition:scale .2s}
+#net .link span{background:#183d34;padding:2px 9px;position:absolute;top:calc(100% + 8px)}
+#net .link:hover b{scale:1.1}
+#net .object.lit,#net .link.lit b{outline:3px solid #ecc77f;outline-offset:4px}
+#net .lit:after{content:"現在地";color:#ffdc99;position:absolute;bottom:calc(100% + 7px);font-size:12px;letter-spacing:.1em}
+#atlas footer{font-size:14px;text-align:center;padding:16px 0 24px;color:#e3ecde;letter-spacing:.06em}
+@media(max-width:800px){
+.menuGroup{gap:6px}#openMap{padding:7px 8px;gap:4px;font-size:12px}#openMap svg{width:15px}#items button{padding:0 5px}header{padding:0 3vw}header strong{font-size:13px;letter-spacing:.03em}header strong svg{width:17px}
+#net{width:min(100%,600px)}#net .object{width:clamp(88px,25vw,132px)}#net button{font-size:13px}#net .link span{padding:1px 4px;font-size:12px}#net small{font-size:9px}#atlas footer{font-size:12px}#atlas .bar{padding:12px 4vw}
+}
+@media(max-width:370px){header strong svg,#openMap svg{display:none}#items button{font-size:12px;padding:0 4px}}
+#net .link{z-index:1}#net>svg{z-index:0;pointer-events:none}#net .object{z-index:1}
